@@ -80,6 +80,7 @@ export default function Portfolio() {
     },
     {
       id: 2,
+      hidden: true, // Demo and backend are offline; remove this line to show the card again
       title: 'Skills Upscale (CV Analyzer)',
       category: 'React.js',
       image: 'image/img1.webp',
@@ -130,7 +131,7 @@ export default function Portfolio() {
 
         {/* Portfolio grid */}
         <div className="row justify-content-center">
-          {projects.map((project) => (
+          {projects.filter((project) => !project.hidden).map((project) => (
             <motion.div 
               className="portfolio-item col-lg-6 col-md-6 col-12 padd-15" 
               key={project.id}
